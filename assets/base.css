@@ -177,8 +177,9 @@ textarea {
 
 /* —— Header —— */
 .site-header {
-  background: var(--brand-cream);
-  border-bottom: 1px solid rgba(38, 21, 15, 0.08);
+  background: var(--brand-brown);
+  color: var(--brand-cream);
+  border-bottom: 1px solid rgba(236, 230, 217, 0.12);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -258,7 +259,7 @@ textarea {
   display: block;
   width: 22px;
   height: 1px;
-  background: var(--brand-brown);
+  background: var(--brand-cream);
   margin: 5px 0;
 }
 
