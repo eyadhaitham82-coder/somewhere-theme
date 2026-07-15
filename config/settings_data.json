@@ -13,7 +13,7 @@
       "announcement-bar": {
         "type": "announcement-bar",
         "settings": {
-          "message": "FREE DELIVERY ON ORDERS ABOVE ₹999",
+          "message": "FREE DELIVERY ON ORDERS ABOVE 2000 LE",
           "link_1_label": "TRACK ORDER",
           "link_1_url": "",
           "link_2_label": "HELP",
