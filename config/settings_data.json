@@ -33,9 +33,9 @@
         "type": "footer",
         "settings": {
           "tagline": "Wear your SOMEWHERE. Made to be felt.",
-          "menu_shop": "",
+          "menu_shop": "main-menu",
           "menu_help": "",
-          "instagram": "",
+          "instagram": "https://www.instagram.com/somewhere_eg?igsh=MWtjcGpqandkeWY3OA%3D%3D&utm_source=qr",
           "email": "",
           "footer_note": "Made to be Felt."
         }
