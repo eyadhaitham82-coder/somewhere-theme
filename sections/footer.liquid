@@ -1,0 +1,82 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__inner page-width">
+    <div class="site-footer__grid">
+      <div>
+        <p class="site-footer__brand logo-wordmark">
+          <span class="logo-wordmark-some">SOME</span><span class="logo-wordmark-where">WHERE</span>
+        </p>
+        <p class="site-footer__tagline">{{ section.settings.tagline }}</p>
+      </div>
+
+      <div>
+        <p class="site-footer__heading">Shop</p>
+        <div class="site-footer__links">
+          {% if section.settings.menu_shop != blank %}
+            {% for link in linklists[section.settings.menu_shop].links %}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {% endfor %}
+          {% else %}
+            <a href="{{ routes.all_products_collection_url }}">The Edit</a>
+            <a href="{{ routes.collections_url }}">Collections</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div>
+        <p class="site-footer__heading">Help</p>
+        <div class="site-footer__links">
+          {% if section.settings.menu_help != blank %}
+            {% for link in linklists[section.settings.menu_help].links %}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {% endfor %}
+          {% else %}
+            <a href="/pages/contact">Contact</a>
+            <a href="/pages/shipping">Shipping</a>
+            <a href="/pages/returns">Returns</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div>
+        <p class="site-footer__heading">Connect</p>
+        <div class="site-footer__links">
+          {% if section.settings.instagram != blank %}
+            <a href="{{ section.settings.instagram }}" target="_blank" rel="noopener">Instagram</a>
+          {% endif %}
+          {% if section.settings.email != blank %}
+            <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+      <p>{{ section.settings.footer_note }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Wear your SOMEWHERE. Made to be felt."
+    },
+    { "type": "link_list", "id": "menu_shop", "label": "Shop menu" },
+    { "type": "link_list", "id": "menu_help", "label": "Help menu" },
+    { "type": "url", "id": "instagram", "label": "Instagram URL" },
+    { "type": "text", "id": "email", "label": "Contact email" },
+    {
+      "type": "text",
+      "id": "footer_note",
+      "label": "Bottom note",
+      "default": "Made to be Felt."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,53 @@
+<section class="collection-page">
+  <div class="page-width">
+    <div class="collection-page__header">
+      <h1 class="collection-page__title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <div class="collection-page__desc" style="width:100%;margin-top:8px;color:var(--brand-muted);font-weight:300;">
+          {{ collection.description }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% paginate collection.products by section.settings.products_per_page %}
+      {% if collection.products.size > 0 %}
+        <div class="product-grid">
+          {% for product in collection.products %}
+            {% render 'product-card', product: product, collection: collection %}
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <nav class="pagination" style="margin-top:48px;display:flex;gap:16px;justify-content:center;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;">
+            {% if paginate.previous %}
+              <a href="{{ paginate.previous.url }}">← Previous</a>
+            {% endif %}
+            <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+            {% if paginate.next %}
+              <a href="{{ paginate.next.url }}">Next →</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <p class="collection-page__empty">No products in this collection yet.</p>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12,
+      "label": "Products per page"
+    }
+  ]
+}
+{% endschema %}

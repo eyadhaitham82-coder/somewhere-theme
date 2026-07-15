@@ -1,0 +1,85 @@
+<header class="site-header" role="banner">
+  <div class="site-header__inner page-width">
+    <button type="button" class="site-header__mobile-toggle" aria-label="Menu" onclick="document.getElementById('MobileNav').hidden = !document.getElementById('MobileNav').hidden">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-header__nav site-header__nav--left" aria-label="Main">
+      {% if section.settings.menu != blank %}
+        <ul class="site-header__menu">
+          {% for link in linklists[section.settings.menu].links %}
+            <li><a href="{{ link.url }}">{{ link.title | upcase }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <ul class="site-header__menu">
+          <li><a href="{{ routes.collections_url }}/tops">TOPS</a></li>
+          <li><a href="{{ routes.collections_url }}/bottoms">BOTTOMS</a></li>
+          <li><a href="{{ routes.collections_url }}/sets">SETS</a></li>
+          <li><a href="{{ routes.all_products_collection_url }}">THE EDIT</a></li>
+        </ul>
+      {% endif %}
+    </nav>
+
+    <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name }}">
+      {% if section.settings.logo != blank %}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, class: 'site-header__logo-img' }}
+      {% else %}
+        <span class="site-header__logo-text logo-wordmark">
+          <span class="logo-wordmark-some">SOME</span><span class="logo-wordmark-where">WHERE</span>
+        </span>
+      {% endif %}
+    </a>
+
+    <div class="site-header__actions">
+      <a href="{{ routes.search_url }}" class="site-header__action" aria-label="Search">
+        <span class="site-header__action-icon" aria-hidden="true">⌕</span>
+        <span>SEARCH</span>
+      </a>
+      <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="site-header__action" aria-label="Account">
+        <span class="site-header__action-icon" aria-hidden="true">◯</span>
+        <span>LOGIN</span>
+      </a>
+      <a href="{{ routes.cart_url }}" class="site-header__action" aria-label="Cart">
+        <span class="site-header__action-icon" aria-hidden="true">▢</span>
+        <span>CART ({{ cart.item_count }})</span>
+      </a>
+    </div>
+  </div>
+
+  <nav id="MobileNav" class="page-width" hidden style="padding-bottom:20px;">
+    <ul class="site-header__menu" style="flex-direction:column;gap:14px;">
+      {% if section.settings.menu != blank %}
+        {% for link in linklists[section.settings.menu].links %}
+          <li><a href="{{ link.url }}">{{ link.title | upcase }}</a></li>
+        {% endfor %}
+      {% else %}
+        <li><a href="{{ routes.collections_url }}/tops">TOPS</a></li>
+        <li><a href="{{ routes.collections_url }}/bottoms">BOTTOMS</a></li>
+        <li><a href="{{ routes.collections_url }}/sets">SETS</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">THE EDIT</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image" },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text (fallback)",
+      "default": "SOMEWHERE"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

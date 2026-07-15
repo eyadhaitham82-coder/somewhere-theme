@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_vendor": false,
+        "add_to_cart_label": "ADD TO BAG"
+      }
+    }
+  },
+  "order": ["main"]
+}

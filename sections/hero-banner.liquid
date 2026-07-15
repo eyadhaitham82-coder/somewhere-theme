@@ -1,0 +1,77 @@
+<section class="hero-banner">
+  <div class="hero-banner__bg-text logo-wordmark" aria-hidden="true">
+    <span class="logo-wordmark-some">SOME</span><span class="logo-wordmark-where">WHERE</span>
+  </div>
+
+  {% if section.settings.image != blank %}
+    {{ section.settings.image | image_url: width: 2000 | image_tag: class: 'hero-banner__image', loading: 'eager', alt: section.settings.tagline }}
+  {% else %}
+    <div class="hero-banner__placeholder"></div>
+  {% endif %}
+
+  <div class="hero-banner__content page-width">
+    <div>
+      {% if section.settings.eyebrow != blank %}
+        <p class="hero-banner__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      {% if section.settings.tagline != blank %}
+        <p class="hero-banner__tagline">{{ section.settings.tagline }}</p>
+      {% endif %}
+      {% if section.settings.subline != blank %}
+        <p class="hero-banner__subline">{{ section.settings.subline }}</p>
+      {% endif %}
+    </div>
+
+    <div class="hero-banner__bottom">
+      <div class="hero-banner__ctas">
+        {% if section.settings.button_label != blank %}
+          <a href="{{ section.settings.button_link }}" class="btn btn--primary">{{ section.settings.button_label }}</a>
+        {% endif %}
+        {% if section.settings.secondary_label != blank %}
+          <a href="{{ section.settings.secondary_link }}" class="hero-banner__link">{{ section.settings.secondary_label }}</a>
+        {% endif %}
+      </div>
+      {% if section.settings.collection_label != blank %}
+        <p class="hero-banner__collection">{{ section.settings.collection_label }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FASHION THAT MOVES WITH YOU."
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Wear Your SOMEWHERE"
+    },
+    {
+      "type": "text",
+      "id": "subline",
+      "label": "Subline",
+      "default": "Made to be Felt."
+    },
+    {
+      "type": "text",
+      "id": "collection_label",
+      "label": "Side label",
+      "default": "NEW COLLECTION 2026"
+    },
+    { "type": "text", "id": "button_label", "label": "Primary button", "default": "SHOP NOW" },
+    { "type": "url", "id": "button_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary link", "default": "EXPLORE THE EDIT" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary link URL" }
+  ],
+  "presets": [{ "name": "Hero banner" }]
+}
+{% endschema %}

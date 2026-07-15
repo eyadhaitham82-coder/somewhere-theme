@@ -1,0 +1,23 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "SOMEWHERE",
+    "theme_version": "1.0.0",
+    "theme_author": "SOMEWHERE",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "header",
+        "content": "SOMEWHERE identity"
+      },
+      {
+        "type": "paragraph",
+        "content": "Colors: #26150F (brown) · #ECE6D9 (cream). Typography: Haas Grot Disp R Trial. Slogans: Wear Your SOMEWHERE · Made to be Felt."
+      }
+    ]
+  }
+]

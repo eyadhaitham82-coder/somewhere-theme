@@ -1,0 +1,40 @@
+<section class="feature-banner">
+  <div class="feature-banner__inner page-width">
+    <div class="feature-banner__copy">
+      {% if section.settings.eyebrow != blank %}
+        <p class="feature-banner__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="feature-banner__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.subtext != blank %}
+        <p class="feature-banner__subtext">{{ section.settings.subtext }}</p>
+      {% endif %}
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="btn btn--primary">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </div>
+    <div class="feature-banner__media">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: alt: section.settings.heading, class: 'feature-banner__image' }}
+      {% else %}
+        <div class="feature-banner__placeholder"></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "NEW SEASON" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "NEW VIBES" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Wear your SOMEWHERE. Made to be felt." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "EXPLORE THE EDIT" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Feature banner" }]
+}
+{% endschema %}

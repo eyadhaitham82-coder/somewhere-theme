@@ -1,0 +1,27 @@
+<section class="error-page">
+  <div class="page-width">
+    <h1>404</h1>
+    <p>{{ section.settings.message }}</p>
+    <a href="{{ routes.root_url }}" class="btn btn--primary">{{ section.settings.button_label }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "This page couldn't be found. Let's take you somewhere else."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "BACK HOME"
+    }
+  ]
+}
+{% endschema %}

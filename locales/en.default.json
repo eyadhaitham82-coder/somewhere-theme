@@ -1,0 +1,9 @@
+{
+  "general": {
+    "404_title": "Page not found",
+    "password_page": {
+      "login_form_heading": "Opening soon",
+      "login_password_button": "Enter"
+    }
+  }
+}

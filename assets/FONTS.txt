@@ -1,0 +1,6 @@
+Add these font files here (same folder as base.css):
+
+  HaasGrotDispRTrial-45Light.woff2   — body / WHERE / light text
+  HaasGrotDispRTrial-55Roman.woff2   — headings / SOME / buttons
+
+.otf or .woff also work if you update paths in base.css.

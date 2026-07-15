@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "message": "This page couldn't be found. Let's take you somewhere else.",
+        "button_label": "BACK HOME"
+      }
+    }
+  },
+  "order": ["main"]
+}

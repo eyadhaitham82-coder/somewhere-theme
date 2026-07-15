@@ -1,0 +1,38 @@
+<div class="announcement-bar" role="region" aria-label="Announcement">
+  <div class="announcement-bar__inner page-width">
+    <p class="announcement-bar__message">{{ section.settings.message }}</p>
+    <nav class="announcement-bar__links" aria-label="Utility links">
+      {% if section.settings.link_1_label != blank %}
+        <a href="{{ section.settings.link_1_url }}">{{ section.settings.link_1_label }}</a>
+      {% endif %}
+      {% if section.settings.link_2_label != blank %}
+        {% if section.settings.link_1_label != blank %}<span class="announcement-bar__sep">|</span>{% endif %}
+        <a href="{{ section.settings.link_2_url }}">{{ section.settings.link_2_label }}</a>
+      {% endif %}
+      {% if section.settings.link_3_label != blank %}
+        <span class="announcement-bar__sep">|</span>
+        <a href="{{ section.settings.link_3_url }}">{{ section.settings.link_3_label }}</a>
+      {% endif %}
+    </nav>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "FREE DELIVERY ON ORDERS ABOVE ₹999"
+    },
+    { "type": "text", "id": "link_1_label", "label": "Link 1 label", "default": "TRACK ORDER" },
+    { "type": "url", "id": "link_1_url", "label": "Link 1 URL" },
+    { "type": "text", "id": "link_2_label", "label": "Link 2 label", "default": "HELP" },
+    { "type": "url", "id": "link_2_url", "label": "Link 2 URL" },
+    { "type": "text", "id": "link_3_label", "label": "Link 3 label" },
+    { "type": "url", "id": "link_3_url", "label": "Link 3 URL" }
+  ]
+}
+{% endschema %}

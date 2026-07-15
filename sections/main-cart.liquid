@@ -1,0 +1,83 @@
+<section class="cart-page">
+  <div class="page-width">
+    <h1 class="cart-page__title">{{ section.settings.title }}</h1>
+
+    {% if cart.item_count == 0 %}
+      <div class="cart-empty">
+        <p>Your bag is empty.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Continue shopping</a>
+      </div>
+    {% else %}
+      <form action="{{ routes.cart_url }}" method="post" id="CartForm">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in cart.items %}
+              <tr>
+                <td>
+                  <div class="cart-item">
+                    {% if item.image %}
+                      <a href="{{ item.url }}">
+                        {{ item.image | image_url: width: 200 | image_tag: class: 'cart-item__image', alt: item.product.title }}
+                      </a>
+                    {% endif %}
+                    <div>
+                      <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+                      {% unless item.product.has_only_default_variant %}
+                        <p class="cart-item__variant">{{ item.variant.title }}</p>
+                      {% endunless %}
+                    </div>
+                  </div>
+                </td>
+                <td>{{ item.final_price | money }}</td>
+                <td>
+                  <input
+                    class="cart-item__qty"
+                    type="number"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    aria-label="Quantity for {{ item.product.title }}"
+                  >
+                </td>
+                <td>{{ item.final_line_price | money }}</td>
+                <td>
+                  <a href="{{ item.url_to_remove }}" class="cart-item__remove">Remove</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="cart-footer">
+          <div class="cart-footer__box">
+            <div class="cart-footer__row">
+              <span>Subtotal</span>
+              <span>{{ cart.total_price | money }}</span>
+            </div>
+            <button type="submit" name="update" class="btn btn--outline btn--full" style="margin-bottom:12px;">Update bag</button>
+            <button type="submit" name="checkout" class="btn btn--primary btn--full">{{ section.settings.checkout_label }}</button>
+          </div>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Your Bag" },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button", "default": "CHECKOUT" }
+  ]
+}
+{% endschema %}

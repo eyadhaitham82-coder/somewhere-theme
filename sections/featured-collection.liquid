@@ -1,0 +1,33 @@
+<section class="featured-collection">
+  <div class="featured-collection__inner page-width">
+    <div class="featured-collection__header">
+      <h2 class="featured-collection__title">{{ section.settings.title }}</h2>
+      {% if section.settings.collection != blank %}
+        <a href="{{ section.settings.collection.url }}" class="featured-collection__view-all">{{ section.settings.view_all_label }}</a>
+      {% endif %}
+    </div>
+
+    {% if section.settings.collection != blank %}
+      <div class="product-grid">
+        {% for product in section.settings.collection.products limit: section.settings.products_to_show %}
+          {% render 'product-card', product: product, collection: section.settings.collection %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="featured-collection__empty">Select a collection in the theme editor to show products.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "BEST OF SOMEWHERE" },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "VIEW ALL" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "min": 2, "max": 8, "step": 1, "default": 4, "label": "Products to show" }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

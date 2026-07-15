@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "eyebrow": "FASHION THAT MOVES WITH YOU.",
+        "tagline": "Wear Your SOMEWHERE",
+        "subline": "Made to be Felt.",
+        "collection_label": "NEW COLLECTION 2026",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://collections/all",
+        "secondary_label": "EXPLORE THE EDIT",
+        "secondary_link": "shopify://collections/all"
+      }
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "cat-1": {
+          "type": "category",
+          "settings": {
+            "title": "TOPS",
+            "description": "Elevated everyday essentials.",
+            "link_label": "SHOP TOPS →",
+            "link": "shopify://collections/tops"
+          }
+        },
+        "cat-2": {
+          "type": "category",
+          "settings": {
+            "title": "BOTTOMS",
+            "description": "Modern silhouettes, timeless comfort.",
+            "link_label": "SHOP BOTTOMS →",
+            "link": "shopify://collections/bottoms"
+          }
+        },
+        "cat-3": {
+          "type": "category",
+          "settings": {
+            "title": "SETS",
+            "description": "Pieces made to be felt together.",
+            "link_label": "SHOP SETS →",
+            "link": "shopify://collections/sets"
+          }
+        }
+      },
+      "block_order": ["cat-1", "cat-2", "cat-3"]
+    },
+    "feature": {
+      "type": "feature-banner",
+      "settings": {
+        "eyebrow": "NEW SEASON",
+        "heading": "NEW VIBES",
+        "subtext": "Wear your SOMEWHERE. Made to be felt.",
+        "button_label": "EXPLORE THE EDIT",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "value-props": {
+      "type": "value-props",
+      "blocks": {
+        "vp-1": { "type": "prop", "settings": { "title": "FAST DELIVERY", "text": "Quick & safe delivery" } },
+        "vp-2": { "type": "prop", "settings": { "title": "EASY RETURNS", "text": "Within 15 days" } },
+        "vp-3": { "type": "prop", "settings": { "title": "QUALITY ASSURED", "text": "Best fashion, best quality" } },
+        "vp-4": { "type": "prop", "settings": { "title": "SECURE PAYMENT", "text": "100% secure checkout" } }
+      },
+      "block_order": ["vp-1", "vp-2", "vp-3", "vp-4"]
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "BEST OF SOMEWHERE",
+        "view_all_label": "VIEW ALL",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": ["hero", "categories", "feature", "value-props", "featured"]
+}

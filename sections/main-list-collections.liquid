@@ -1,0 +1,35 @@
+<section class="collection-page">
+  <div class="page-width">
+    <div class="collection-page__header">
+      <h1 class="collection-page__title">{{ section.settings.title }}</h1>
+    </div>
+    <div class="product-grid">
+      {% for collection in collections %}
+        {% unless collection.handle == 'frontpage' %}
+          <article class="product-card">
+            <a href="{{ collection.url }}">
+              <div class="product-card__media">
+                {% if collection.featured_image %}
+                  {{ collection.featured_image | image_url: width: 800 | image_tag: alt: collection.title, class: 'product-card__image', loading: 'lazy' }}
+                {% else %}
+                  <div class="product-card__placeholder"></div>
+                {% endif %}
+              </div>
+              <h3 class="product-card__title">{{ collection.title }}</h3>
+              <p class="product-card__price">{{ collection.products_count }} products</p>
+            </a>
+          </article>
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Collections" }
+  ]
+}
+{% endschema %}

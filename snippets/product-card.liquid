@@ -1,0 +1,22 @@
+<article class="product-card">
+  <a href="{{ product.url }}" class="product-card__link">
+    <div class="product-card__media">
+      {% if product.featured_media %}
+        {{ product.featured_media | image_url: width: 800 | image_tag: alt: product.title, class: 'product-card__image', loading: 'lazy' }}
+      {% else %}
+        <div class="product-card__placeholder"></div>
+      {% endif %}
+      {% if product.compare_at_price > product.price %}
+        <span class="product-card__badge">Sale</span>
+      {% endif %}
+      <span class="product-card__wishlist" aria-hidden="true">♡</span>
+    </div>
+    <h3 class="product-card__title">{{ product.title }}</h3>
+    <p class="product-card__price">
+      {{ product.price | money }}
+      {% if product.compare_at_price > product.price %}
+        <s style="margin-left:8px;opacity:0.45;">{{ product.compare_at_price | money }}</s>
+      {% endif %}
+    </p>
+  </a>
+</article>
