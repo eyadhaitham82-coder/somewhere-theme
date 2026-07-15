@@ -1,8 +1,18 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero-banner",
       "settings": {
+        "image": "shopify://shop_images/Gemini_Generated_Image_n8vypbn8vypbn8vy.png",
         "eyebrow": "FASHION THAT MOVES WITH YOU.",
         "tagline": "Wear Your SOMEWHERE",
         "subline": "Made to be Felt.",
@@ -19,6 +29,7 @@
         "cat-1": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-06-28_at_11.53.18_PM.jpg",
             "title": "TOPS",
             "description": "Elevated everyday essentials.",
             "link_label": "SHOP TOPS →",
@@ -37,6 +48,7 @@
         "cat-3": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_n8vypbn8vypbn8vy.png",
             "title": "SETS",
             "description": "Pieces made to be felt together.",
             "link_label": "SHOP SETS →",
@@ -44,11 +56,17 @@
           }
         }
       },
-      "block_order": ["cat-1", "cat-2", "cat-3"]
+      "block_order": [
+        "cat-1",
+        "cat-2",
+        "cat-3"
+      ],
+      "settings": {}
     },
     "feature": {
       "type": "feature-banner",
       "settings": {
+        "image": "shopify://shop_images/Gemini_Generated_Image_n8vypbn8vypbn8vy.png",
         "eyebrow": "NEW SEASON",
         "heading": "NEW VIBES",
         "subtext": "Wear your SOMEWHERE. Made to be felt.",
@@ -59,21 +77,58 @@
     "value-props": {
       "type": "value-props",
       "blocks": {
-        "vp-1": { "type": "prop", "settings": { "title": "FAST DELIVERY", "text": "Quick & safe delivery" } },
-        "vp-2": { "type": "prop", "settings": { "title": "EASY RETURNS", "text": "Within 15 days" } },
-        "vp-3": { "type": "prop", "settings": { "title": "QUALITY ASSURED", "text": "Best fashion, best quality" } },
-        "vp-4": { "type": "prop", "settings": { "title": "SECURE PAYMENT", "text": "100% secure checkout" } }
+        "vp-1": {
+          "type": "prop",
+          "settings": {
+            "title": "FAST DELIVERY",
+            "text": "Quick & safe delivery"
+          }
+        },
+        "vp-2": {
+          "type": "prop",
+          "settings": {
+            "title": "EASY RETURNS",
+            "text": "Within 15 days"
+          }
+        },
+        "vp-3": {
+          "type": "prop",
+          "settings": {
+            "title": "QUALITY ASSURED",
+            "text": "Best fashion, best quality"
+          }
+        },
+        "vp-4": {
+          "type": "prop",
+          "settings": {
+            "title": "SECURE PAYMENT",
+            "text": "100% secure checkout"
+          }
+        }
       },
-      "block_order": ["vp-1", "vp-2", "vp-3", "vp-4"]
+      "block_order": [
+        "vp-1",
+        "vp-2",
+        "vp-3",
+        "vp-4"
+      ],
+      "settings": {}
     },
     "featured": {
       "type": "featured-collection",
       "settings": {
         "title": "BEST OF SOMEWHERE",
         "view_all_label": "VIEW ALL",
+        "collection": "",
         "products_to_show": 4
       }
     }
   },
-  "order": ["hero", "categories", "feature", "value-props", "featured"]
+  "order": [
+    "hero",
+    "categories",
+    "feature",
+    "value-props",
+    "featured"
+  ]
 }
