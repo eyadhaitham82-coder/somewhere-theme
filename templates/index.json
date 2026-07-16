@@ -84,13 +84,6 @@
             "text": "Quick & safe delivery"
           }
         },
-        "vp-2": {
-          "type": "prop",
-          "settings": {
-            "title": "EASY RETURNS",
-            "text": "Within 15 days"
-          }
-        },
         "vp-3": {
           "type": "prop",
           "settings": {
@@ -108,7 +101,6 @@
       },
       "block_order": [
         "vp-1",
-        "vp-2",
         "vp-3",
         "vp-4"
       ],
@@ -119,7 +111,7 @@
       "settings": {
         "title": "BEST OF SOMEWHERE",
         "view_all_label": "VIEW ALL",
-        "collection": "",
+        "collection": "frontpage",
         "products_to_show": 4
       }
     }
