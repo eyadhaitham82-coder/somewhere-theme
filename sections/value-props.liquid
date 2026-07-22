@@ -2,7 +2,9 @@
   <div class="value-props__inner page-width">
     {% for block in section.blocks %}
       <div class="value-props__item" {{ block.shopify_attributes }}>
-        <span class="value-props__icon" aria-hidden="true">◆</span>
+        <span class="value-props__icon" aria-hidden="true">
+          {% render 'value-prop-icon', icon: block.settings.icon %}
+        </span>
         <div>
           <h3 class="value-props__title">{{ block.settings.title }}</h3>
           <p class="value-props__text">{{ block.settings.text }}</p>
@@ -22,7 +24,18 @@
       "name": "Value prop",
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "FAST DELIVERY" },
-        { "type": "text", "id": "text", "label": "Text", "default": "Quick & safe delivery" }
+        { "type": "text", "id": "text", "label": "Text", "default": "Quick & safe delivery" },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "quality", "label": "Quality" },
+            { "value": "payment", "label": "Payment" }
+          ],
+          "default": "shipping"
+        }
       ]
     }
   ],

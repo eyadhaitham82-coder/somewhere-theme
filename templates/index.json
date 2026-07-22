@@ -81,21 +81,24 @@
           "type": "prop",
           "settings": {
             "title": "FAST DELIVERY",
-            "text": "Quick & safe delivery"
+            "text": "Quick & safe delivery",
+            "icon": "shipping"
           }
         },
         "vp-3": {
           "type": "prop",
           "settings": {
             "title": "QUALITY ASSURED",
-            "text": "Best fashion, best quality"
+            "text": "Best fashion, best quality",
+            "icon": "quality"
           }
         },
         "vp-4": {
           "type": "prop",
           "settings": {
             "title": "SECURE PAYMENT",
-            "text": "100% secure checkout"
+            "text": "100% secure checkout",
+            "icon": "payment"
           }
         }
       },
